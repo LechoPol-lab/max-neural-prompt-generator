@@ -1,0 +1,11 @@
+{
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  },
+  "name": "prompt-generator",
+  "scripts": {
+    "start": "node server.mjs",
+    "setup": "node translator.mjs --download"
+  },
+  "private": true
+}

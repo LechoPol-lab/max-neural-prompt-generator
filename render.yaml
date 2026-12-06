@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: max-neural-prompt-generator
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run setup
+    startCommand: npm start
+    healthCheckPath: /

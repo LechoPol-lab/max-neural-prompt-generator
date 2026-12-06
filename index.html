@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор промптов</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="presets.js"></script>
+  <script defer src="generator.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <div>
+        <p class="brand">MAX<span>.</span>NEURAL</p>
+        <h1>Генератор <span>промптов</span></h1>
+        <p class="intro">Из одной идеи — готовый промпт для картинки или видео.</p>
+      </div>
+      <div class="emblem" aria-hidden="true"><span>M</span></div>
+    </header>
+    <div class="workspace">
+      <form class="panel" id="prompt-form">
+        <h2>Настройки промпта</h2>
+        <label for="idea">Идея</label>
+        <textarea id="idea" rows="4" maxlength="400" required aria-describedby="hint error" placeholder="Например, кот на крыше"></textarea>
+        <p id="hint" class="hint">Введите идею на русском или английском.</p>
+        <p id="local-preview" class="hint" hidden>Для свободного ввода на русском <a href="http://127.0.0.1:4173/">откройте локальную версию</a>.</p>
+        <fieldset>
+          <legend>Тип</legend>
+          <div class="formats">
+            <label><input type="radio" name="type" value="image" checked><span>Картинка</span></label>
+            <label><input type="radio" name="type" value="video"><span>Видео</span></label>
+          </div>
+        </fieldset>
+        <label for="style">Стиль</label>
+        <select id="style">
+          <option value="photo">Фотореализм</option>
+          <option value="cinema">Кинематографичный</option>
+          <option value="anime">Аниме</option>
+          <option value="3d">3D</option>
+        </select>
+        <p id="error" role="alert" hidden></p>
+        <button class="primary" type="submit">Сгенерировать</button>
+      </form>
+      <section class="panel result" aria-labelledby="result-title">
+        <h2 id="result-title">Готовый промпт</h2>
+        <textarea id="result" lang="en" aria-labelledby="result-title" readonly></textarea>
+        <button type="button" id="copy" disabled>Скопировать промпт</button>
+        <p id="status" role="status"></p>
+      </section>
+    </div>
+    <section class="panel history" aria-labelledby="history-title">
+      <h2 id="history-title">Последние 5 запросов</h2>
+      <p class="hint" id="history-empty">Здесь появятся сгенерированные промпты.</p>
+      <ul id="history-list" hidden></ul>
+    </section>
+  </main>
+</body>
+</html>
